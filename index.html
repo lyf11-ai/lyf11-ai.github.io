@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>刘越飞 · 个人作品集</title>
+  <meta name="description" content="刘越飞的个人作品集：昆明理工大学通信工程 2025 级，记录转专业后的课程实践与小项目。" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/transition.js" defer></script>
+</head>
+<body>
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>刘越飞</span>
+      </a>
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" aria-current="page">首页</a></li>
+        <li><a href="about.html">关于</a></li>
+        <li><a href="projects.html">项目</a></li>
+        <li><a href="contact.html">联系</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深浅色">☾</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">个人作品集</p>
+        <h1 class="display">HI, I'M <span class="hl">LIU YUEFEI</span></h1>
+        <p class="lede">通信工程专业 2025 级，昆明理工大学在读。大一在安全工程，大二转入通信工程 252 班。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="projects.html">看看项目</a>
+          <a class="btn" href="contact.html">联系我</a>
+        </div>
+        <div class="facts">
+          <div class="fact">
+            <span class="fact-num">01</span>
+            <span class="fact-value">通信工程 2025 级</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">02</span>
+            <span class="fact-value">昆明理工大学</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">03</span>
+            <span class="fact-value">大二在读</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <span class="section-label">关于我</span>
+        </div>
+        <h2 class="section-title">从安全工程转到通信工程，喜欢动手，也习惯把过程写清楚</h2>
+        <div class="about-grid">
+          <div>
+            <p class="section-lede">
+              大一在安全工程，大二转入通信工程 252 班。转专业不是换条轻松的路：电路、信号与系统这些课要从头补，所以现在的节奏是先把基础课学扎实，再谈别的。
+            </p>
+            <p class="section-lede">
+              动手的课一般拿得住，认识实习 87、计算机综合程序设计 88；平时用 STM32 和 DHT11 做采集小装置，把 Python 的四个实验和数据结构课的四个 C# 程序整理成了带运行结果和源码的记录。
+            </p>
+            <dl class="fact-rows">
+              <div class="fact-row">
+                <dt>专业</dt>
+                <dd>通信工程（2025 级 252 班）</dd>
+              </div>
+              <div class="fact-row">
+                <dt>院校</dt>
+                <dd>昆明理工大学</dd>
+              </div>
+              <div class="fact-row">
+                <dt>方向</dt>
+                <dd>嵌入式与信号处理</dd>
+              </div>
+              <div class="fact-row">
+                <dt>这学期</dt>
+                <dd>补电路理论、过四级，期末全科不留 80 以下</dd>
+              </div>
+            </dl>
+            <ul class="tags" aria-label="常用技能" style="margin-top:24px">
+              <li class="tag">C</li>
+              <li class="tag">C#</li>
+              <li class="tag">Python</li>
+              <li class="tag">HTML / CSS</li>
+              <li class="tag">STM32</li>
+              <li class="tag">Git</li>
+            </ul>
+            <div class="btn-row" style="margin-top:24px">
+              <a class="btn btn-primary" href="about.html">完整的自我介绍</a>
+              <a class="btn" href="about.html#plan">大二学业规划</a>
+            </div>
+          </div>
+          <figure class="portrait">
+            <img src="assets/avatar.jpg" alt="刘越飞的证件照" width="600" height="840" loading="lazy" />
+            <figcaption>刘越飞 · 通信工程 252 班</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <span class="section-label">精选项目</span>
+        </div>
+        <h2 class="section-title">最近的作品</h2>
+        <p class="section-lede">课程实践和课余练手，重点写清楚解决什么问题、我做了什么、结果怎么样。</p>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-top">
+              <span class="card-index">01</span>
+              <span class="badge badge-done">已完成</span>
+            </div>
+            <h3>基于 STM32 的温湿度采集与串口上报装置</h3>
+            <p>DHT11 每 2 秒读一次温湿度，按自定义帧格式通过 UART 发给电脑，上位机收到后实时画曲线。</p>
+            <p class="card-meta">2026.10 — 现在 · 采集与上报已跑通</p>
+            <ul class="tags">
+              <li class="tag">STM32</li>
+              <li class="tag">UART</li>
+              <li class="tag">C</li>
+            </ul>
+            <a class="card-link" href="projects.html#project-dht11">查看详情 →</a>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-index">02</span>
+              <span class="badge badge-wip">进行中</span>
+            </div>
+            <h3>双机 UART 通信与自定义帧协议</h3>
+            <p>两块开发板互发数据，帧头帧尾加校验字段，出错就重发，目标是一个能跑的小型可靠传输 demo。</p>
+            <p class="card-meta">进行中 · 帧同步与校验在调</p>
+            <ul class="tags">
+              <li class="tag">UART</li>
+              <li class="tag">CRC</li>
+              <li class="tag">C</li>
+            </ul>
+            <a class="card-link" href="projects.html#project-uart">查看详情 →</a>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-index">03</span>
+              <span class="badge badge-idea">构思中</span>
+            </div>
+            <h3>语音 / 音频信号的采样与滤波分析</h3>
+            <p>用 Python 把「采样—频谱—滤波」整套流程画成图，对比不同采样率和滤波器下的效果。</p>
+            <p class="card-meta">构思中 · 计划 numpy + matplotlib</p>
+            <ul class="tags">
+              <li class="tag">Python</li>
+              <li class="tag">FFT</li>
+              <li class="tag">numpy</li>
+            </ul>
+            <a class="card-link" href="projects.html#project-dsp">查看详情 →</a>
+          </article>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn" href="projects.html">查看全部项目</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="next">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <span class="section-label">下一步</span>
+        </div>
+        <div class="cta">
+          <div>
+            <h2>有想法，或者只是想聊聊？</h2>
+            <p>邮箱随时可以找到我，代码和实验记录也会陆续放上来。</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="contact.html">联系方式</a>
+            <a class="btn" href="#" title="GitHub 地址待填">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 刘越飞 · 昆明理工大学 通信工程 2025 级</p>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="index.html">首页</a>
+        <a href="about.html">关于</a>
+        <a href="projects.html">项目</a>
+        <a href="contact.html">联系</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

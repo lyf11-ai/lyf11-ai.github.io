@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>项目 · 刘越飞</title>
+  <meta name="description" content="刘越飞的项目记录：STM32 温湿度采集与串口上报、双机 UART 帧协议、信号采样与滤波分析，以及《Python 程序设计》四次上机实验（turtle 绘图、成绩统计、函数复用、词频与词云）和《数据结构与算法》四个 C# 实验（线性表、栈与队列、二叉树、综合排序查找）。" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/transition.js" defer></script>
+</head>
+<body>
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>刘越飞</span>
+      </a>
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="about.html">关于</a></li>
+        <li><a href="projects.html" aria-current="page">项目</a></li>
+        <li><a href="contact.html">联系</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深浅色">☾</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">项目</p>
+        <h1 class="display">WHAT I'VE BUILT</h1>
+        <p class="lede">这里记录做过的项目，重点写清解决什么问题、我做了什么、结果怎么样。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <span class="section-label">项目一览</span>
+        </div>
+        <h2 class="section-title">全部作品</h2>
+        <p class="section-lede">课程实践和课余练手，一个已完成，一个在调试，一个还在构思。</p>
+
+        <div class="project-cards" role="tablist" aria-label="项目列表">
+          <button class="card project-card" type="button" role="tab" data-project="project-dht11" aria-selected="true">
+            <span class="card-top">
+              <span class="card-index">01</span>
+              <span class="badge badge-done">已完成</span>
+            </span>
+            <h3>基于 STM32 的温湿度采集与串口上报装置</h3>
+            <p>定时采集温湿度，按自定义帧格式通过串口发给电脑，上位机实时画曲线。</p>
+            <span class="tags">
+              <span class="tag">STM32</span>
+              <span class="tag">UART</span>
+              <span class="tag">C</span>
+            </span>
+            <span class="card-link">查看详情 →</span>
+          </button>
+
+          <button class="card project-card" type="button" role="tab" data-project="project-uart" aria-selected="false">
+            <span class="card-top">
+              <span class="card-index">02</span>
+              <span class="badge badge-wip">进行中</span>
+            </span>
+            <h3>双机 UART 通信与自定义帧协议</h3>
+            <p>两块开发板互发数据，练帧同步、校验与重发，目标是做一个小型可靠传输 demo。</p>
+            <span class="tags">
+              <span class="tag">UART</span>
+              <span class="tag">CRC</span>
+              <span class="tag">C</span>
+            </span>
+            <span class="card-link">查看详情 →</span>
+          </button>
+
+          <button class="card project-card" type="button" role="tab" data-project="project-dsp" aria-selected="false">
+            <span class="card-top">
+              <span class="card-index">03</span>
+              <span class="badge badge-idea">构思中</span>
+            </span>
+            <h3>语音 / 音频信号的采样与滤波分析</h3>
+            <p>用 Python 把「采样—频谱—滤波」整套流程画出来，给通信原理课补点直观感受。</p>
+            <span class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">FFT</span>
+              <span class="tag">numpy</span>
+            </span>
+            <span class="card-link">查看详情 →</span>
+          </button>
+        </div>
+
+        <p class="hint">点击任意卡片，下方会切换到对应作品的详细介绍。</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <span class="section-label">作品详情</span>
+        </div>
+        <h2 class="section-title">深入了解每个项目</h2>
+
+        <div class="project-panels">
+          <article class="panel" id="project-dht11" data-panel="project-dht11" aria-label="STM32 温湿度采集与串口上报装置">
+            <div class="panel-head">
+              <h3>基于 STM32 的温湿度采集与串口上报装置</h3>
+              <span class="badge badge-done">已完成</span>
+            </div>
+            <p class="panel-summary">
+              用 STM32 开发板接温湿度传感器，定时采集数据并通过串口发给电脑，配合上位机显示曲线。目的是把「采集—传输—显示」整条链路自己走一遍。
+            </p>
+
+            <div class="tri">
+              <div>
+                <h4>问题</h4>
+                <p>课程实验里只点过灯，想完整做一次从传感器到上位机的数据处理，而不只是让外设动一下。</p>
+              </div>
+              <div>
+                <h4>做法</h4>
+                <p>按单总线时序驱动 DHT11，定时器周期采样；用「帧头 + 长度 + 数据 + 校验」的简单帧格式从 UART 发出，电脑端用 Python 脚本解析并画图。</p>
+              </div>
+              <div>
+                <h4>结果</h4>
+                <p>稳定 2 秒采样一次，连续运行一整天没丢帧；上位机能实时看到温湿度曲线，串口日志可以回放整段数据。</p>
+              </div>
+            </div>
+
+            <h4 class="sub-title">项目亮点</h4>
+            <ul class="highlights">
+              <li>手写 DHT11 时序，不依赖现成库，能自己判断是哪一步读错了</li>
+              <li>自定义帧格式带校验，上位机能识别并丢弃错帧</li>
+              <li>采样周期、串口波特率都做成可配置参数</li>
+              <li>代码按驱动层 / 业务层分开，换传感器只改驱动文件</li>
+            </ul>
+
+            <table class="spec">
+              <tbody>
+                <tr><th>主控</th><td>STM32F103</td></tr>
+                <tr><th>传感</th><td>DHT11 温湿度</td></tr>
+                <tr><th>通信</th><td>UART 115200</td></tr>
+                <tr><th>上位机</th><td>Python + matplotlib</td></tr>
+                <tr><th>开发</th><td>Keil MDK</td></tr>
+              </tbody>
+            </table>
+
+            <ul class="tags" style="margin-top:20px">
+              <li class="tag">STM32</li>
+              <li class="tag">C</li>
+              <li class="tag">UART</li>
+              <li class="tag">DHT11</li>
+              <li class="tag">Python</li>
+            </ul>
+          </article>
+
+          <article class="panel" id="project-uart" data-panel="project-uart" aria-label="双机 UART 通信与自定义帧协议" hidden>
+            <div class="panel-head">
+              <h3>双机 UART 通信与自定义帧协议</h3>
+              <span class="badge badge-wip">进行中</span>
+            </div>
+            <p class="panel-summary">
+              两块开发板通过串口互发数据，练习帧同步、校验和重发机制，目标是做一个小型的可靠传输 demo，给后面做无线模块通信打基础。
+            </p>
+
+            <div class="tri">
+              <div>
+                <h4>问题</h4>
+                <p>直接发裸数据容易错位和丢包，接收端一乱就要手动复位，需要一套能自己恢复的帧协议。</p>
+              </div>
+              <div>
+                <h4>做法</h4>
+                <p>设计「帧头 + 长度 + 载荷 + CRC」四段结构，接收端用状态机逐字节解析而不是阻塞等整帧；出错回 NAK 触发发送端重发。</p>
+              </div>
+              <div>
+                <h4>结果</h4>
+                <p>单帧传输与 CRC 校验已跑通，重发与超时机制还在调试，目前主要靠串口日志定位错帧。</p>
+              </div>
+            </div>
+
+            <h4 class="sub-title">项目亮点</h4>
+            <ul class="highlights">
+              <li>接收端状态机解析，不阻塞主循环，能同时处理其他任务</li>
+              <li>用 CRC-8 替代简单累加和，误码检出率更高</li>
+              <li>帧格式预留载荷长度字段，后续扩展指令不用改协议</li>
+              <li>串口日志按帧打印，错帧能直接看出是哪一段出的问题</li>
+            </ul>
+
+            <table class="spec">
+              <tbody>
+                <tr><th>主控</th><td>STM32 × 2</td></tr>
+                <tr><th>通信</th><td>UART（交叉接线）</td></tr>
+                <tr><th>校验</th><td>CRC-8</td></tr>
+                <tr><th>状态</th><td>进行中</td></tr>
+                <tr><th>调试</th><td>Keil + 逻辑分析仪</td></tr>
+              </tbody>
+            </table>
+
+            <ul class="tags" style="margin-top:20px">
+              <li class="tag">UART</li>
+              <li class="tag">C</li>
+              <li class="tag">CRC</li>
+              <li class="tag">状态机</li>
+            </ul>
+          </article>
+
+          <article class="panel" id="project-dsp" data-panel="project-dsp" aria-label="语音 / 音频信号的采样与滤波分析" hidden>
+            <div class="panel-head">
+              <h3>语音 / 音频信号的采样与滤波分析</h3>
+              <span class="badge badge-idea">构思中</span>
+            </div>
+            <p class="panel-summary">
+              计划用 Python 对一段录音做采样、频谱分析和滤波，直观理解采样定理与滤波器的作用，作为通信原理课的配套练习。
+            </p>
+
+            <div class="tri">
+              <div>
+                <h4>出发点</h4>
+                <p>课堂上公式多、直观感受少，想用代码把「采样—频谱—滤波」这几步真正看见。</p>
+              </div>
+              <div>
+                <h4>想法</h4>
+                <p>读取 wav 文件 → 画时域波形 → FFT 看频谱 → 加低通 / 带通滤波 → 对比滤波前后的波形与频谱。</p>
+              </div>
+              <div>
+                <h4>进度</h4>
+                <p>还在选工具和整理思路，先从 Python 的 numpy / scipy / matplotlib 起步，下面先列几个备选方向。</p>
+              </div>
+            </div>
+
+            <h4 class="sub-title">备选方向</h4>
+            <ul class="highlights">
+              <li>不同采样率下的混叠演示，对比 8 kHz 与 44.1 kHz 的差别</li>
+              <li>简单 FIR 低通滤波器设计与效果对比</li>
+              <li>把录音、频谱、滤波结果画成对比图放进本页</li>
+            </ul>
+
+            <table class="spec">
+              <tbody>
+                <tr><th>语言</th><td>Python</td></tr>
+                <tr><th>库</th><td>numpy / scipy / matplotlib</td></tr>
+                <tr><th>形态</th><td>本地脚本 + 结果图</td></tr>
+                <tr><th>状态</th><td>构思中</td></tr>
+              </tbody>
+            </table>
+
+            <ul class="tags" style="margin-top:20px">
+              <li class="tag">Python</li>
+              <li class="tag">信号处理</li>
+              <li class="tag">FFT</li>
+              <li class="tag">numpy</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="course-labs">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <span class="section-label">Python 课程实验</span>
+        </div>
+        <h2 class="section-title">四次上机实验</h2>
+        <p class="section-lede">《Python 程序设计》的四次实验：从基本语法、分支循环、函数复用到组合数据类型。点开卡片看任务、实测结果和关键代码。</p>
+
+        <div class="lab-cards" role="tablist" aria-label="课程实验列表">
+          <button class="card project-card" type="button" role="tab" data-lab="lab1" aria-selected="true">
+            <span class="card-top">
+              <span class="card-index">01</span>
+              <span class="badge badge-done">已验证</span>
+            </span>
+            <h3>用 turtle 绘制五星红旗并比较缩放效果</h3>
+            <p>输入每格像素数 u，画出 30u × 20u 的旗面并加五颗星，比较 u = 10 与 u = 20 的结果。</p>
+            <span class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">turtle</span>
+              <span class="tag">绘图</span>
+            </span>
+            <span class="card-link">查看详情 →</span>
+          </button>
+
+          <button class="card project-card" type="button" role="tab" data-lab="lab2" aria-selected="false">
+            <span class="card-top">
+              <span class="card-index">02</span>
+              <span class="badge badge-done">已验证</span>
+            </span>
+            <h3>成绩分级与及格人数统计</h3>
+            <p>循环读入 5 名学生的成绩，按分段判定等级，累加总分、统计及格人数并算平均分。</p>
+            <span class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">分支</span>
+              <span class="tag">循环</span>
+            </span>
+            <span class="card-link">查看详情 →</span>
+          </button>
+
+          <button class="card project-card" type="button" role="tab" data-lab="lab3" aria-selected="false">
+            <span class="card-top">
+              <span class="card-index">03</span>
+              <span class="badge badge-done">已验证</span>
+            </span>
+            <h3>用函数计算购物总价和满减后的实付金额</h3>
+            <p>用 subtotal 算两项小计、pay 按满 20 减 2 算实付，两次运行只改传入的数量。</p>
+            <span class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">函数</span>
+              <span class="tag">参数</span>
+            </span>
+            <span class="card-link">查看详情 →</span>
+          </button>
+
+          <button class="card project-card" type="button" role="tab" data-lab="lab4" aria-selected="false">
+            <span class="card-top">
+              <span class="card-index">04</span>
+              <span class="badge badge-done">已验证</span>
+            </span>
+            <h3>用列表、集合和字典统计词频并绘制词云</h3>
+            <p>读入运动记录和 2026 年中央一号文件正文，统计总词数、不同词数并生成词云图。</p>
+            <span class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">jieba</span>
+              <span class="tag">wordcloud</span>
+            </span>
+            <span class="card-link">查看详情 →</span>
+          </button>
+        </div>
+
+        <p class="hint">点击任意卡片，下方会切换到对应实验的详细结果。</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="lab-detail">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <span class="section-label">实验详情</span>
+        </div>
+        <h2 class="section-title">每个实验跑出来的结果</h2>
+
+        <div class="project-panels">
+          <article class="panel" id="lab1" data-lab-panel="lab1" aria-label="用 turtle 绘制五星红旗并比较缩放效果">
+            <div class="panel-head">
+              <h3>用 turtle 绘制五星红旗并比较缩放效果</h3>
+              <span class="badge badge-done">已验证</span>
+            </div>
+            <p class="panel-summary">
+              用 turtle 画一面五星红旗，旗面由 30 × 20 个小格组成，每格边长 u 个像素，五颗星按标准位置贴在左上角。实验重点是看懂「一个参数决定整体尺寸」这件事。
+            </p>
+
+            <div class="tri">
+              <div>
+                <h4>任务</h4>
+                <p>输入每格像素数 u（10 到 20 的整数），由 u 算出旗面宽 30u、高 20u 和面积，画红色旗面，再调用 stars.py 的 draw_stars(u) 加五颗五角星。</p>
+              </div>
+              <div>
+                <h4>做法</h4>
+                <p>先按 u 算出宽高与面积并打印，再用 t.goto 定位左上角、begin_fill 填红、循环画两条相邻边后旋转 90 度，最后把 u 传给 stars.py 统一缩放五星。</p>
+              </div>
+              <div>
+                <h4>结果</h4>
+                <p>u = 10 时宽 300、高 200 像素，面积 60000 平方像素；u = 20 时依次是 600、400、240000。两次五颗星都完整，旗面没有多余连线。</p>
+              </div>
+            </div>
+
+            <figure class="lab-figure">
+              <img src="assets/exp1-u20.png" alt="实验一：u 取 20 时 turtle 绘制的五星红旗，旗面 600 乘 400 像素" width="720" height="520" loading="lazy" />
+              <figcaption>u = 20 的绘图窗口，标题栏显示旗面 600 × 400 像素、面积 240000 平方像素</figcaption>
+            </figure>
+
+            <h4 class="sub-title">关键代码</h4>
+            <pre class="exp-code"><code>t.goto(-15 * u, 10 * u)
+t.begin_fill()
+for _ in range(2):
+    t.forward(30 * u)
+    t.right(90)
+    t.forward(20 * u)
+    t.right(90)
+t.end_fill()
+draw_stars(u)</code></pre>
+            <p class="panel-note">
+              四条边的长度都由 u 换算，左上角用 -15u、10u 定位，所以改 u 只会让整面旗等比缩放，画法本身不用改。
+            </p>
+
+            <h4 class="sub-title">两组输入对照 · u = 10 与 u = 20</h4>
+            <div class="compare">
+              <figure>
+                <img src="assets/exp1-u10.png" alt="u 取 10 时的五星红旗，旗面 300 乘 200 像素" width="720" height="520" loading="lazy" />
+                <figcaption>u = 10：宽 300、高 200 像素，面积 60000 平方像素</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/exp1-u20.png" alt="u 取 20 时的五星红旗，旗面 600 乘 400 像素" width="720" height="520" loading="lazy" />
+                <figcaption>u = 20：宽 600、高 400 像素，面积 240000 平方像素</figcaption>
+              </figure>
+            </div>
+            <div class="exp-note">
+              <p><strong>结果差异：</strong>u 从 10 变成 20，宽和高都变成 2 倍（300 到 600、200 到 400），面积变成 4 倍（60000 到 240000）。</p>
+              <p>原因是宽 = 30u、高 = 20u，面积 = 宽 × 高 = 600u²，面积与 u 的平方成正比，所以 u 翻倍时面积是 2² = 4 倍。同一份 lab1.py 只换了输入，画法一行没改。</p>
+            </div>
+
+            <ul class="tags" style="margin-top:20px">
+              <li class="tag">Python</li>
+              <li class="tag">turtle</li>
+              <li class="tag">基本语法</li>
+            </ul>
+            <div class="exp-links">
+              <a href="experiments/exp1/lab1.py" target="_blank" rel="noopener">lab1.py</a>
+              <a href="experiments/exp1/stars.py" target="_blank" rel="noopener">stars.py</a>
+            </div>
+          </article>
+
+          <article class="panel" id="lab2" data-lab-panel="lab2" aria-label="成绩分级与及格人数统计" hidden>
+            <div class="panel-head">
+              <h3>成绩分级与及格人数统计</h3>
+              <span class="badge badge-done">已验证</span>
+            </div>
+            <p class="panel-summary">
+              连续读入 5 名学生的成绩，按分段判定等级，同时累加总分、统计及格人数并输出平均分。重点是分支的顺序和边界值的处理。
+            </p>
+
+            <div class="tri">
+              <div>
+                <h4>任务</h4>
+                <p>用循环读入 5 个成绩，90 分以上优秀、60 到 89 分及格、60 分以下不及格，最后输出总分、平均分和及格人数。</p>
+              </div>
+              <div>
+                <h4>做法</h4>
+                <p>循环里用 if / elif / else 依次判断等级，用 total 累加、pass_count 统计及格人数，循环结束后算平均分。</p>
+              </div>
+              <div>
+                <h4>结果</h4>
+                <p>输入 59、60、75、89、90，等级依次是不及格、及格、及格、及格、优秀，总分 373，平均分 74.6，及格 4 人。</p>
+              </div>
+            </div>
+
+            <figure class="lab-figure">
+              <img src="assets/exp2-run1.png" alt="实验二：五人成绩 59、60、75、89、90 的终端输出，总分 373，平均分 74.6，及格 4 人" width="864" height="404" loading="lazy" />
+              <figcaption>59、60、75、89、90 五人的等级与统计结果</figcaption>
+            </figure>
+
+            <h4 class="sub-title">关键代码</h4>
+            <pre class="exp-code"><code>if score &gt;= 90:
+    level = "优秀"
+elif score &gt;= 60:
+    level = "及格"
+else:
+    level = "不及格"
+if score &gt;= 60:
+    pass_count = pass_count + 1</code></pre>
+            <p class="panel-note">
+              59 分和 60 分只差 1 分却落在不同分支，因为 elif 要等前一个条件不成立才判断；90 分先被第一个条件接住，所以不会重复计数。另一次输入 5 个 60 分，五人都及格，总分 300，平均分 60.0，及格 5 人。
+            </p>
+
+            <ul class="tags" style="margin-top:20px">
+              <li class="tag">Python</li>
+              <li class="tag">分支</li>
+              <li class="tag">循环</li>
+            </ul>
+            <div class="exp-links">
+              <a href="experiments/exp2/lab2.py" target="_blank" rel="noopener">lab2.py</a>
+            </div>
+          </article>
+
+          <article class="panel" id="lab3" data-lab-panel="lab3" aria-label="用函数计算购物总价和满减后的实付金额" hidden>
+            <div class="panel-head">
+              <h3>用函数计算购物总价和满减后的实付金额</h3>
+              <span class="badge badge-done">已验证</span>
+            </div>
+            <p class="panel-summary">
+              读入笔和本子的数量，用 subtotal 算两项小计并相加得到原价，再用 pay 按满 20 元减 2 元的规则算实付金额，最后打印小票。重点是把算法写成函数后复用两次。
+            </p>
+
+            <div class="tri">
+              <div>
+                <h4>任务</h4>
+                <p>定义 subtotal(price, quantity) 计算小计、pay(total) 处理满减，主程序读入数量后调用这两个函数并打印四项金额。</p>
+              </div>
+              <div>
+                <h4>做法</h4>
+                <p>单价作为实参传给 subtotal，两次调用分别得到笔和本子的小计；原价交给 pay，用 if 判断是否满 20 元，只减一次。</p>
+              </div>
+              <div>
+                <h4>结果</h4>
+                <p>2 支笔、3 本本子：小计 4 元和 15 元，原价 19 元不满 20 元，实付 19 元；5 支笔、2 本本子：原价 20 元正好满减，实付 18 元。</p>
+              </div>
+            </div>
+
+            <figure class="lab-figure">
+              <img src="assets/exp3-run2.png" alt="实验三：5 支笔、2 本本子的小票，原价 20 元，满 20 减 2 后实付 18 元" width="864" height="350" loading="lazy" />
+              <figcaption>5 支笔、2 本本子的小票，原价 20 元、实付 18 元</figcaption>
+            </figure>
+
+            <h4 class="sub-title">关键代码</h4>
+            <pre class="exp-code"><code>def subtotal(price, quantity):
+    return price * quantity
+
+def pay(total):
+    if total &gt;= 20:
+        return total - 2
+    return total</code></pre>
+            <p class="panel-note">
+              两次运行调用的是同一对函数，只改传进去的数量；单价放在参数上，函数才能同时给笔和本子用，满减只减一次所以用 if 而不是循环。如果把 return 换成 print，小计会变成 None，两项相加会报 TypeError。
+            </p>
+
+            <ul class="tags" style="margin-top:20px">
+              <li class="tag">Python</li>
+              <li class="tag">函数</li>
+              <li class="tag">返回值</li>
+            </ul>
+            <div class="exp-links">
+              <a href="experiments/exp3/lab3.py" target="_blank" rel="noopener">lab3.py</a>
+            </div>
+          </article>
+
+          <article class="panel" id="lab4" data-lab-panel="lab4" aria-label="用列表、集合和字典统计词频并绘制词云" hidden>
+            <div class="panel-head">
+              <h3>用列表、集合和字典统计词频并绘制词云</h3>
+              <span class="badge badge-done">已验证</span>
+            </div>
+            <p class="panel-summary">
+              读入运动记录 sports.txt 和 2026 年中央一号文件正文 policy.txt，输出总词数与不同词数，用字典统计每个词出现的次数，再生成词云图。重点是列表、集合、字典三者分工。
+            </p>
+
+            <div class="tri">
+              <div>
+                <h4>任务</h4>
+                <p>用 read_words 读入文本，输出 len(words) 与 len(set(words))，遍历原列表用字典 counts 统计次数，最后调用 show_result 打印词频并生成词云。</p>
+              </div>
+              <div>
+                <h4>做法</h4>
+                <p>sports.txt 按空格切分，policy.txt 用 jieba 分词后只保留长度不小于 2 的汉字词；字典记录了每个词出现的次数，词云按次数决定字号。</p>
+              </div>
+              <div>
+                <h4>结果</h4>
+                <p>sports.txt 总词数 6、不同词数 3，跑步 3 次、篮球 2 次、游泳 1 次；policy.txt 总词数 2971、不同词数 1265，前三名是农村 66 次、乡村 49 次、农业 46 次。</p>
+              </div>
+            </div>
+
+            <figure class="lab-figure">
+              <img src="assets/exp4-policy.png" alt="实验四：2026 年中央一号文件正文生成的词云，农村、乡村、农业最醒目" width="900" height="500" loading="lazy" />
+              <figcaption>policy.txt 生成的词云，农村、乡村、农业最醒目</figcaption>
+            </figure>
+
+            <h4 class="sub-title">关键代码</h4>
+            <pre class="exp-code"><code>counts = {}
+for word in words:
+    if word in counts:
+        counts[word] = counts[word] + 1
+    else:
+        counts[word] = 1
+show_result(counts, name)</code></pre>
+            <p class="panel-note">
+              次数要遍历保留了重复的列表才能累计；集合会去掉重复，只遍历集合的话每个词的次数都会变成 1，三种运动的差别就看不出来。sports.png 里跑步最大、游泳最小，正好对应 3、2、1 这组次数。
+            </p>
+
+            <ul class="tags" style="margin-top:20px">
+              <li class="tag">Python</li>
+              <li class="tag">列表</li>
+              <li class="tag">字典</li>
+              <li class="tag">词云</li>
+            </ul>
+            <div class="exp-links">
+              <a href="experiments/exp4/lab4.py" target="_blank" rel="noopener">lab4.py</a>
+              <a href="experiments/exp4/text_tools.py" target="_blank" rel="noopener">text_tools.py</a>
+              <a href="experiments/exp4/sports.txt" target="_blank" rel="noopener">sports.txt</a>
+              <a href="experiments/exp4/policy.txt" target="_blank" rel="noopener">policy.txt</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ds-labs">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <span class="section-label">数据结构课程实验</span>
+        </div>
+        <h2 class="section-title">四个 C# 实验程序</h2>
+        <p class="section-lede">《数据结构与算法》的四次上机：线性表、栈与队列、二叉树、综合排序查找。四个 WinForms 程序都是自己写的，截图是实际运行界面。</p>
+
+        <div class="lab-cards" role="tablist" aria-label="数据结构实验列表">
+          <button class="card project-card" type="button" role="tab" data-ds="ds1" aria-selected="true">
+            <span class="card-top">
+              <span class="card-index">01</span>
+              <span class="badge badge-done">可运行</span>
+            </span>
+            <h3>线性表：顺序表与链表</h3>
+            <p>建立顺序表，做查询、插入、删除、反转和文件存取，菜单里可切到单链表、循环链表、双链表。</p>
+            <span class="tags">
+              <span class="tag">C#</span>
+              <span class="tag">顺序表</span>
+              <span class="tag">链表</span>
+            </span>
+            <span class="card-link">查看详情 →</span>
+          </button>
+
+          <button class="card project-card" type="button" role="tab" data-ds="ds2" aria-selected="false">
+            <span class="card-top">
+              <span class="card-index">02</span>
+              <span class="badge badge-done">可运行</span>
+            </span>
+            <h3>栈、队列、表达式求值与迷宫</h3>
+            <p>顺序栈的进栈出栈、循环队列、中缀转后缀并求值，还有用队列 BFS 找迷宫最短路径。</p>
+            <span class="tags">
+              <span class="tag">C#</span>
+              <span class="tag">栈</span>
+              <span class="tag">BFS</span>
+            </span>
+            <span class="card-link">查看详情 →</span>
+          </button>
+
+          <button class="card project-card" type="button" role="tab" data-ds="ds3" aria-selected="false">
+            <span class="card-top">
+              <span class="card-index">03</span>
+              <span class="badge badge-done">可运行</span>
+            </span>
+            <h3>二叉树遍历与哈夫曼编码</h3>
+            <p>括号法建树，先序、中序、后序、层次四种遍历，外加结点统计与哈夫曼树构建编码。</p>
+            <span class="tags">
+              <span class="tag">C#</span>
+              <span class="tag">二叉树</span>
+              <span class="tag">哈夫曼</span>
+            </span>
+            <span class="card-link">查看详情 →</span>
+          </button>
+
+          <button class="card project-card" type="button" role="tab" data-ds="ds4" aria-selected="false">
+            <span class="card-top">
+              <span class="card-index">04</span>
+              <span class="badge badge-done">可运行</span>
+            </span>
+            <h3>综合：线性表 + 排序查找 + 判定树</h3>
+            <p>把前三个实验合到一个程序里：列表增删改查、多种排序与查找逐趟输出、二叉树与判定树。</p>
+            <span class="tags">
+              <span class="tag">C#</span>
+              <span class="tag">排序</span>
+              <span class="tag">综合</span>
+            </span>
+            <span class="card-link">查看详情 →</span>
+          </button>
+        </div>
+
+        <p class="hint">点击任意卡片，下方会切换到对应实验的运行截图与关键代码。</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="ds-detail">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">06</span>
+          <span class="section-label">数据结构实验详情</span>
+        </div>
+        <h2 class="section-title">程序跑出来的结果</h2>
+
+        <div class="project-panels">
+          <article class="panel" id="ds1" data-ds-panel="ds1" aria-label="线性表：顺序表与链表">
+            <div class="panel-head">
+              <h3>线性表：顺序表与链表</h3>
+              <span class="badge badge-done">可运行</span>
+            </div>
+            <p class="panel-summary">
+              用一个 WinForms 程序把线性表的基本操作做全：建立顺序表、按序号查询、按位置插入删除、整体反转，还能保存到文件再读回来。菜单里可以切换到单链表、循环链表和双链表的实现。
+            </p>
+
+            <div class="tri">
+              <div>
+                <h4>任务</h4>
+                <p>输入一串元素建立顺序表，输出表内容和长度；再做按序号查询、插入、删除、反转、保存与读取，验证各操作后表的变化。</p>
+              </div>
+              <div>
+                <h4>做法</h4>
+                <p>顺序表用固定长度数组加 length 实现：创建时逐项装入，插入时后面的元素整体后移，删除时前移；界面层只负责取控件文本和把结果写进日志框。</p>
+              </div>
+              <div>
+                <h4>结果</h4>
+                <p>输入 abcdefhi 点“创建”，表为 a b c d e f h i、长度 8；点“反转”后变成 i h g f e d c b a，日志提示【反转成功】表中元素顺序已颠倒。</p>
+              </div>
+            </div>
+
+            <figure class="lab-figure">
+              <img src="assets/ds1-list.png" alt="实验1 界面：输入 abcdefhi 创建顺序表后反转，日志显示长度 8" width="720" height="620" loading="lazy" />
+              <figcaption>实际运行界面：创建 abcdefhi 后点“反转”，表变为 ihgfedcba，长度仍是 8</figcaption>
+            </figure>
+
+            <h4 class="sub-title">关键代码</h4>
+            <pre class="exp-code"><code>public void CreateListR(string[] split)   // 逐项装入数组
+{
+    int i;
+    for (i = 0; i &lt; split.Length; i++)
+        data[i] = split[i];
+    length = i;                            // 长度等于元素个数
+}
+
+public bool Insert(int i, string e)        // 在第 i 个位置插入
+{
+    int j;
+    if (i &lt; 1 || i &gt; length + 1) return false;
+    for (j = length; j &gt;= i; j--)
+        data[j] = data[j - 1];             // 后面元素整体后移
+    data[i - 1] = e;
+    length++;
+    return true;
+}</code></pre>
+            <p class="panel-note">
+              插入要先把第 i 个位置及之后的元素整体后移一格，否则会覆盖数据；删除是反过来的前移。反转后长度不变、元素顺序颠倒，正好和截图里“长度 8”一致。
+            </p>
+
+            <ul class="tags" style="margin-top:20px">
+              <li class="tag">C#</li>
+              <li class="tag">WinForms</li>
+              <li class="tag">顺序表</li>
+            </ul>
+            <div class="exp-links">
+              <a href="experiments/ds1/LybjtForm.cs" target="_blank" rel="noopener">LybjtForm.cs</a>
+              <a href="experiments/ds1/SqList.cs" target="_blank" rel="noopener">SqList.cs</a>
+              <a href="experiments/ds1/LinkList.cs" target="_blank" rel="noopener">LinkList.cs</a>
+              <a href="experiments/ds1/DLinkList.cs" target="_blank" rel="noopener">DLinkList.cs</a>
+            </div>
+          </article>
+
+          <article class="panel" id="ds2" data-ds-panel="ds2" aria-label="栈、队列、表达式求值与迷宫" hidden>
+            <div class="panel-head">
+              <h3>栈、队列、表达式求值与迷宫</h3>
+              <span class="badge badge-done">可运行</span>
+            </div>
+            <p class="panel-summary">
+              一个项目里做了四件事：顺序栈的进栈、出栈、取栈顶和出栈序列判断；循环队列的进队出队；算术表达式转后缀并求值；10×10 迷宫用队列做广度优先搜索找最短路径。
+            </p>
+
+            <div class="tri">
+              <div>
+                <h4>任务</h4>
+                <p>创栈后验证后进先出；把 (56-20)/(4+2) 转成后缀表达式并求值；在可编辑的迷宫上找起点 (1,1) 到终点 (8,8) 的最短路径，并查看所有最短路径。</p>
+              </div>
+              <div>
+                <h4>做法</h4>
+                <p>栈用数组加 top 指针；迷宫先用 BFS 从起点求每格步数，再从终点求一次，两次都在最短路径上的格子才保留，最后回溯列出每条路径。</p>
+              </div>
+              <div>
+                <h4>结果</h4>
+                <p>创栈后初始序列 1 2 3 4 5，取栈顶得到 5，出栈后栈内是 1 2 3 4，再取栈顶得到 4；界面上栈顶标记跟着移动。</p>
+              </div>
+            </div>
+
+            <figure class="lab-figure">
+              <img src="assets/ds2-stack.png" alt="实验2 界面：创栈 1 2 3 4 5，取栈顶 5，出栈后取栈顶 4" width="720" height="620" loading="lazy" />
+              <figcaption>实际运行界面：创栈 1 2 3 4 5 → 取栈顶 5 → 出栈 → 再取栈顶 4</figcaption>
+            </figure>
+
+            <h4 class="sub-title">关键代码</h4>
+            <pre class="exp-code"><code>Queue&lt;Point&gt; q = new Queue&lt;Point&gt;();
+d[x0, y0] = 0;
+q.Enqueue(new Point(x0, y0));
+while (q.Count &gt; 0)
+{
+    Point p = q.Dequeue();
+    for (int k = 0; k &lt; 4; k++)
+    {
+        int nx = p.X + dx[k], ny = p.Y + dy[k];
+        if (nx &gt;= 0 &amp;&amp; nx &lt; M &amp;&amp; ny &gt;= 0 &amp;&amp; ny &lt; N
+            &amp;&amp; a[nx, ny] == 0 &amp;&amp; d[nx, ny] == -1)
+        {
+            d[nx, ny] = d[p.X, p.Y] + 1;   // 步数 = 上一格 + 1
+            q.Enqueue(new Point(nx, ny));
+        }
+    }
+}</code></pre>
+            <p class="panel-note">
+              BFS 按层扩展，第一次到达某格时的步数就是最少步数，所以只要一个队列和一张步数表；取栈顶只读 top 位置不弹栈，出栈才让 top 减一，这就是截图里先取到 5、出栈后再取到 4 的原因。
+            </p>
+
+            <ul class="tags" style="margin-top:20px">
+              <li class="tag">C#</li>
+              <li class="tag">栈</li>
+              <li class="tag">队列</li>
+              <li class="tag">BFS</li>
+            </ul>
+            <div class="exp-links">
+              <a href="experiments/ds2/StackForm.cs" target="_blank" rel="noopener">StackForm.cs</a>
+              <a href="experiments/ds2/SqStack.cs" target="_blank" rel="noopener">SqStack.cs</a>
+              <a href="experiments/ds2/MazeForm.cs" target="_blank" rel="noopener">MazeForm.cs</a>
+              <a href="experiments/ds2/ExpClass.cs" target="_blank" rel="noopener">ExpClass.cs</a>
+            </div>
+          </article>
+
+          <article class="panel" id="ds3" data-ds-panel="ds3" aria-label="二叉树遍历与哈夫曼编码" hidden>
+            <div class="panel-head">
+              <h3>二叉树遍历与哈夫曼编码</h3>
+              <span class="badge badge-done">可运行</span>
+            </div>
+            <p class="panel-summary">
+              用括号法创建二叉树，做先序、中序、后序三种递归遍历和层次遍历，同时统计结点数与度、按结点名查询信息；另一个窗体用来构建哈夫曼树并输出编码。
+            </p>
+
+            <div class="tri">
+              <div>
+                <h4>任务</h4>
+                <p>按括号表示法输入二叉树，输出三种遍历序列和层次序列，统计总结点数、叶子数与各结点的度，并能查询某个结点的信息。</p>
+              </div>
+              <div>
+                <h4>做法</h4>
+                <p>二叉链表存储，创建时用栈解析括号串；递归遍历把访问根结点的语句放在不同位置就得到先序、中序、后序；层次遍历借助队列逐层入队出队。</p>
+              </div>
+              <div>
+                <h4>结果</h4>
+                <p>输入 A(B(D,E),C(F))：先序 A B D E C F，中序 D B E A F C，层次 A B C D E F，与手工推演一致。</p>
+              </div>
+            </div>
+
+            <figure class="lab-figure">
+              <img src="assets/ds3-tree.png" alt="实验3 界面：A(B(D,E),C(F)) 的先序、中序、层次遍历结果" width="720" height="620" loading="lazy" />
+              <figcaption>实际运行界面：A(B(D,E),C(F)) 的先序、中序与层次遍历结果</figcaption>
+            </figure>
+
+            <h4 class="sub-title">关键代码</h4>
+            <pre class="exp-code"><code>private void PreOrder(BTNode t)
+{
+    if (t != null)
+    {
+        btstr += t.data.ToString() + " ";   // 访问根结点
+        PreOrder(t.lchild);                 // 先序遍历左子树
+        PreOrder(t.rchild);                 // 先序遍历右子树
+    }
+}</code></pre>
+            <p class="panel-note">
+              先序是“根—左—右”，中序把访问根的语句夹在两次递归之间，后序放在最后；三者递归结构完全一样，只差访问根结点的位置，所以三行输出能互相校验。
+            </p>
+
+            <ul class="tags" style="margin-top:20px">
+              <li class="tag">C#</li>
+              <li class="tag">二叉树</li>
+              <li class="tag">递归</li>
+              <li class="tag">哈夫曼</li>
+            </ul>
+            <div class="exp-links">
+              <a href="experiments/ds3/FormBinaryTree.cs" target="_blank" rel="noopener">FormBinaryTree.cs</a>
+              <a href="experiments/ds3/chap6-BTree.cs" target="_blank" rel="noopener">chap6-BTree.cs</a>
+              <a href="experiments/ds3/HuffmanTree.cs" target="_blank" rel="noopener">HuffmanTree.cs</a>
+            </div>
+          </article>
+
+          <article class="panel" id="ds4" data-ds-panel="ds4" aria-label="综合：线性表、排序查找与判定树" hidden>
+            <div class="panel-head">
+              <h3>综合：线性表 + 排序查找 + 判定树</h3>
+              <span class="badge badge-done">可运行</span>
+            </div>
+            <p class="panel-summary">
+              把前三个实验合到一个程序：左边是线性表的创建、查询、插入、删除、反转和文件存取，右边用下拉框选排序算法和查找算法并逐趟输出过程，还能生成判定树、进入二叉树与哈夫曼窗体。
+            </p>
+
+            <div class="tri">
+              <div>
+                <h4>任务</h4>
+                <p>建立列表后选一种排序算法执行，看每一趟的结果；再选查找算法验证查找过程；最后用判定树把查找过程画成二叉树。</p>
+              </div>
+              <div>
+                <h4>做法</h4>
+                <p>记录类型存关键字，排序方法返回逐趟结果字符串，界面只负责显示；下拉框里的算法各自实现，统一返回过程文本。</p>
+              </div>
+              <div>
+                <h4>结果</h4>
+                <p>输入 5 2 9 1 3 选直接插入排序：i=1 时 2 5 9 1 3，i=2 时 2 5 9 1 3，i=3 时 1 2 5 9 3，i=4 后得到 1 2 3 5 9。</p>
+              </div>
+            </div>
+
+            <figure class="lab-figure">
+              <img src="assets/ds4-sort.png" alt="实验4 界面：5 2 9 1 3 用直接插入排序逐趟输出，最后 1 2 3 5 9" width="720" height="620" loading="lazy" />
+              <figcaption>实际运行界面：5 2 9 1 3 的直接插入排序过程与排序结果</figcaption>
+            </figure>
+
+            <h4 class="sub-title">关键代码</h4>
+            <pre class="exp-code"><code>for (i = 1; i &lt; length; i++)
+{
+    mystr += "i=" + i.ToString() + ": ";
+    tmp = data[i];
+    j = i - 1;
+    while (j &gt;= 0 &amp;&amp; string.Compare(data[j].Key, tmp.Key) &gt; 0)
+    {
+        data[j + 1] = data[j];    // 关键字大于 tmp 的元素后移
+        j--;
+    }
+    data[j + 1] = tmp;            // 在 j+1 处插入
+}</code></pre>
+            <p class="panel-note">
+              每一趟把第 i 个元素插到前面已排好序的区间里，所以 i=1 时序列还看不出变化；截图里最后一趟输出 1 2 3 5 9，和手算的插入过程一致。
+            </p>
+
+            <ul class="tags" style="margin-top:20px">
+              <li class="tag">C#</li>
+              <li class="tag">排序</li>
+              <li class="tag">查找</li>
+              <li class="tag">综合</li>
+            </ul>
+            <div class="exp-links">
+              <a href="experiments/ds4/LyfpjtForm.cs" target="_blank" rel="noopener">LyfpjtForm.cs</a>
+              <a href="experiments/ds4/SqList.cs" target="_blank" rel="noopener">SqList.cs</a>
+              <a href="experiments/ds4/LinkListClass.cs" target="_blank" rel="noopener">LinkListClass.cs</a>
+              <a href="experiments/ds4/FormBinaryTree.cs" target="_blank" rel="noopener">FormBinaryTree.cs</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">07</span>
+          <span class="section-label">下一步</span>
+        </div>
+        <div class="cta">
+          <div>
+            <h2>有想一起做的项目？</h2>
+            <p>有题目、有想法，或者只是想提个建议，都可以发邮件给我。</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="contact.html">来联系页找我</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 刘越飞 · 昆明理工大学 通信工程 2025 级</p>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="index.html">首页</a>
+        <a href="about.html">关于</a>
+        <a href="projects.html">项目</a>
+        <a href="contact.html">联系</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
